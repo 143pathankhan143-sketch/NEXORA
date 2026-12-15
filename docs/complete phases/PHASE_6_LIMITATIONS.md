@@ -1,10 +1,10 @@
 # PHASE 6 — WHAT THE AGENT CANNOT DO / DID NOT DO
 
 **Companion to:** `docs/complete phases/PHASE_6_COMPLETION.md`
-**Implementation status:** ✅ Complete; Gate 6 owner review pending
+**Status:** ✅ Complete; Gate 6 owner-approved (2026-12-14); target-device metrics remain a Phase 7 item
 **Recorded:** 2026-12-14
 
-> This record does not imply owner approval, real-device validation, or production performance.
+> Gate 6 approval is recorded, but this does not imply measured real-device performance or production validation.
 
 ## Not done (owner / hardware / later phase)
 
@@ -22,8 +22,9 @@
 - Cannot invent interaction metrics, client outcomes, or "wow factor" claims (B-10, C-04/C-05).
 - Cannot claim browser/device visual QA passed; only typecheck/build checks ran here.
 
-## Owner actions required at Gate 6
+## Owner actions / remaining validation
 
-- Validate scroll/motion feel and readability on Intel laptop + a mid-range phone.
-- Confirm pointer/parallax behaviour is acceptable and reduced motion remains respected.
-- Approve the choreography and lighting, or request changes before Phase 7.
+- Gate 6 approval was explicitly provided on 2026-12-14.
+- If possible, record Intel laptop + mid-range phone/browser observations during Phase 7.
+- Measure FPS/performance before setting P-06 budgets; no metrics were included with the approval.
+- Formal accessibility sign-off remains a separate human/auditor task.

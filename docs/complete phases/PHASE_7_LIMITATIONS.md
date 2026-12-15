@@ -1,11 +1,11 @@
 # PHASE 7 — WHAT THE AGENT CANNOT DO / DID NOT DO
 
-**Companion to:** (to be created) `docs/complete phases/PHASE_7_COMPLETION.md`
-**Phase status:** ⏳ NOT STARTED (QA / performance / accessibility)
-**Recorded:** 2026-12-15
+**Companion to:** `docs/complete phases/PHASE_7_PROGRESS.md` (progress; completion record not yet created)
+**Phase status:** 🔄 IN PROGRESS — code-side QA started; hardware and owner review pending
+**Recorded:** 2026-12-14
 
-> Phase 7 has not started. The items below are the **hard limits that will apply** to QA/perf/
-> accessibility work, set honestly up front.
+> Phase 7 has started. The items below are hard limits on the work so far and on what still
+> requires target hardware, a human reviewer, or owner-provided measurements.
 
 ## What will NOT be done by the agent alone (needs owner / hardware / specialists)
 - No real-device matrix testing (Intel laptop, mid-range Android, other browsers).
@@ -23,8 +23,9 @@
 - Cannot deploy or fix issues that require owner-hosted infrastructure.
 
 ## Shared hard limits (master list in PHASE_8_LIMITATIONS)
-No fabricated metrics, no award guarantee, no real-device testing in sandbox, no deployment,
-no third-party asset purchase, no production 3D art without owner. (See PHASE_1 / PHASE_8.)
+No fabricated metrics, no award guarantee, no real-device testing in sandbox, no unapproved
+deployment or infrastructure changes, no third-party asset purchase, no production 3D art
+without owner approval. (See PHASE_1 / PHASE_8.)
 
 ## Owner actions required
 - Run the build on the Intel laptop + a phone; share FPS / Lighthouse (sets P-06 budgets).

@@ -1,6 +1,6 @@
 # PHASE 6 — COMPLETION RECORD
 
-**Implementation status:** ✅ Complete; Gate 6 owner review pending (not owner-approved)
+**Status:** ✅ Complete — Gate 6 owner-approved (approval recorded 2026-12-14)
 **Phase:** 6 — Immersive Motion & Interaction
 **Date recorded:** 2026-12-14
 **Recorded by:** AI agent (orchestrator)
@@ -34,22 +34,21 @@ WebGL fallback paths.
 | Native scrolling | ✅ by implementation | ScrollTrigger observes boundaries only; no scroll locking or wheel interception. |
 | Pointer response restrained and desktop-only | ✅ by implementation | Fine-pointer media query gates pointer parallax. |
 | Reduced-motion path | ✅ carried | Existing reduced-motion check skips the animated 3D scene. |
-| TypeScript and production build | ✅ | `npx tsc --noEmit` and `npm run build` passed. Three.js chunk still exceeds Vite's 500 KB advisory threshold (685 KB minified / 177 KB gzip). |
-| Real-device visual/performance QA | ⏳ | Not available in sandbox; owner review is required. |
+| TypeScript and production build | ✅ | Checks passed at implementation; Three.js chunk remains above Vite's 500 KB advisory threshold. |
+| Gate 6 owner review | ✅ | Owner explicitly approved Gate 6 in chat on 2026-12-14. Specific device/browser measurements were not supplied. |
+| Measured target-device FPS / performance | ⏳ | Not measured in sandbox; remains open for Phase 7 (P-06). |
 
 ## Honest limitations / open items
 
-See `PHASE_6_LIMITATIONS.md`. Target hardware FPS, mobile thermal behaviour, exact framing,
-visual quality, and subjective motion feel have not been validated here. The existing fallback
-is a static gradient, not a dragon poster. No bespoke rig, retouching, or real-user testing is
-claimed. Section lighting does not modify the model's materials; required CC-BY-4.0 attribution
-remains in place.
+See `PHASE_6_LIMITATIONS.md`. Target hardware FPS, mobile thermal behaviour, and formal
+accessibility have not been measured/certified here. The existing fallback is a static gradient,
+not a dragon poster. No bespoke rig, re-texturing, or real-user testing is claimed. Section
+lighting does not modify the model's materials; required CC-BY-4.0 attribution remains in place.
 
-## Gate 6 — owner review required
+## Gate 6 — owner approval recorded
 
-- [ ] Review scroll transitions and text readability on the target Intel laptop.
-- [ ] Review touch/mobile performance and motion comfort on a mid-range phone.
-- [ ] Confirm choreography and lighting palette.
-- [ ] Approve proceeding to Phase 7 device/accessibility/performance QA.
+- [x] Owner explicitly approved Gate 6 on 2026-12-14.
+- [x] Proceed to Phase 7 was authorized.
+- [ ] Record concrete target device/browser/FPS observations during Phase 7; none were provided with the approval.
 
-Implementation is ready for review. Gate 6 is **not marked owner-approved**.
+Gate 6 is **owner-approved**. This is not a claim that P-06 metrics or Phase 7 QA have passed.

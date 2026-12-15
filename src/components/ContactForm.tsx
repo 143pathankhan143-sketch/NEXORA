@@ -25,6 +25,8 @@ export function ContactForm() {
     setErrors(e)
     if (Object.keys(e).length > 0) {
       setSent(false)
+      const firstInvalid = e.name ? 'name' : e.email ? 'email' : 'message'
+      document.getElementById(firstInvalid)?.focus()
       return
     }
     // No backend configured yet (C-07 provider pending owner approval).
@@ -41,6 +43,8 @@ export function ContactForm() {
         <input
           id="name"
           name="name"
+          autoComplete="name"
+          required
           className={FIELD}
           value={values.name}
           aria-invalid={!!errors.name}
@@ -69,7 +73,7 @@ export function ContactForm() {
           onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))}
         />
         {errors.email && (
-          <p id="email-err" className="mt-1 text-sm text-orange">
+          <p id="email-err" className="mt-1 text-sm text-orange" aria-live="polite">
             {errors.email}
           </p>
         )}

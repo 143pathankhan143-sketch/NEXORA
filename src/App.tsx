@@ -5,6 +5,7 @@ import { Footer } from './components/Footer'
 import { ContactForm } from './components/ContactForm'
 import { ServiceCard } from './components/ServiceCard'
 import { ProjectCard } from './components/ProjectCard'
+import { SceneErrorBoundary } from './components/SceneErrorBoundary'
 import { NAV_LINKS, SERVICES, PROCESS, PROJECTS } from './content'
 
 const DragonScene = lazy(() => import('./scenes/DragonScene').then((module) => ({ default: module.DragonScene })))
@@ -12,10 +13,12 @@ const DragonScene = lazy(() => import('./scenes/DragonScene').then((module) => (
 function hasWebGL(): boolean {
   try {
     const canvas = document.createElement('canvas')
-    return !!(
-      window.WebGLRenderingContext &&
-      (canvas.getContext('webgl') || canvas.getContext('experimental-webgl'))
-    )
+    if (!window.WebGLRenderingContext) return false
+    const context = (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')) as WebGLRenderingContext | null
+    if (!context) return false
+    // Release the temporary capability-check context immediately.
+    context.getExtension('WEBGL_lose_context')?.loseContext()
+    return true
   } catch {
     return false
   }
@@ -45,8 +48,13 @@ export default function App() {
   const sceneState = useSceneState()
 
   useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    setMode(hasWebGL() && !reduced ? '3d' : 'fallback')
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const updateMode = () => {
+      setMode(hasWebGL() && !motionPreference.matches ? '3d' : 'fallback')
+    }
+    updateMode()
+    motionPreference.addEventListener('change', updateMode)
+    return () => motionPreference.removeEventListener('change', updateMode)
   }, [])
 
   return (
@@ -57,9 +65,19 @@ export default function App() {
 
       {/* 3D dragon layer (fixed, behind content). Never carries essential text. */}
       {mode === '3d' && (
-        <Suspense fallback={null}>
-          <DragonScene sceneState={sceneState} />
-        </Suspense>
+        <SceneErrorBoundary
+          fallback={
+            <div
+              className="fixed inset-0"
+              style={{ background: 'radial-gradient(120% 120% at 50% 0%, #1B2340 0%, #080914 60%)' }}
+              aria-hidden
+            />
+          }
+        >
+          <Suspense fallback={null}>
+            <DragonScene sceneState={sceneState} onContextLost={() => setMode('fallback')} />
+          </Suspense>
+        </SceneErrorBoundary>
       )}
 
       {/* Static fallback when WebGL is unavailable or reduced motion is on. */}
