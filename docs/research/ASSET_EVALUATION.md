@@ -33,11 +33,11 @@
 
 | Section | Animation clip | Use |
 |---|---|---|
-| Hero | `Fly` | Strong opening motion; crossfades to the next section clip |
+| Hero | `Idle Stand` | Grounded opening pose; transitions into walking in About |
 | About | `Walk` | Companion/guide motion while the copy leads |
-| Services | `Fly` | Energetic directional beat between service content |
+| Services | `Walk` | Grounded guiding motion through service content |
 | Work | `Idle Stand` | Calmer frame so concept work remains the focus |
-| Process | `Walk` | Suggests forward progression |
+| Process | `Fly` | Distinct lift/transition beat before the closing pose |
 | Contact | `Idle Sit` | Settles into a quieter closing pose |
 
 This is an unusually good fit: the rigged clips map directly onto the recurring-dragon narrative without building custom animation.

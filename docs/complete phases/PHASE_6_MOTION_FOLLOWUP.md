@@ -13,11 +13,11 @@ reduced to avoid clipping.
 
 | Section | Existing model clip | Framing intent |
 |---|---|---|
-| Hero | `Fly` | More active opening beat, positioned to the right of the copy |
+| Hero | `Idle Stand` | Grounded opening pose beside the copy; avoids starting in flight |
 | About | `Walk` | Supporting movement beside the story |
-| Services | `Fly` | More dynamic transition through the service section |
+| Services | `Walk` | Grounded guiding motion through the service section |
 | Work | `Idle Stand` | Quieter framing while concepts remain the focus |
-| Process | `Walk` | Forward/progression beat |
+| Process | `Fly` | Distinct lift/transition beat before the closing pose |
 | Contact | `Idle Sit` | Calm close |
 
 Clip changes crossfade over 0.85 seconds. No new rig, animation file, or model was created;

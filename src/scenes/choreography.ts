@@ -22,11 +22,11 @@ export type SceneTarget = {
 // Use the model's existing clips as narrative beats. Avoid the faster Run clip:
 // it can feel frantic behind long-form copy and has not been target-device tested.
 export const SCENE_ANIMATIONS: Record<SceneState, string> = {
-  hero: 'Fly',
+  hero: 'Idle Stand',
   about: 'Walk',
-  services: 'Fly',
+  services: 'Walk',
   work: 'Idle Stand',
-  process: 'Walk',
+  process: 'Fly',
   contact: 'Idle Sit',
 }
 
