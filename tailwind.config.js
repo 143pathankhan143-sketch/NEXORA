@@ -10,6 +10,7 @@ export default {
         'surface-soft': '#1B2340',
         ink: '#F5F6FF',
         muted: '#A7ADC4',
+        subtle: '#78819D',
         cyan: '#35D9FF',
         blue: '#456BFF',
         violet: '#8A4DFF',

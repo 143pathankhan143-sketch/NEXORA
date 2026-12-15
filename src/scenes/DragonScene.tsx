@@ -1,5 +1,5 @@
 import { Canvas } from '@react-three/fiber'
-import { AdaptiveDpr, Preload, Stats } from '@react-three/drei'
+import { AdaptiveDpr, Preload } from '@react-three/drei'
 import { Suspense } from 'react'
 import { DragonModel } from './DragonModel'
 import { SceneLighting } from './SceneLighting'
@@ -23,7 +23,6 @@ export function DragonScene() {
         <Preload all />
       </Suspense>
       <AdaptiveDpr pixelated={false} />
-      <Stats />
     </Canvas>
   )
 }

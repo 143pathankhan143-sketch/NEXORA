@@ -32,7 +32,7 @@ OPEN (not yet known — do not invent), OWNER APPROVAL REQUIRED.
 | `PHASE_2_DECISIONS.md` | 2 | Reference research, journey, storyboard, motion rules | DEFAULT; owner review |
 | `PHASE_3_DECISIONS.md` | 3 | Design tokens, responsive layouts, components | DEFAULT; owner review |
 | `PHASE_4_DECISIONS.md` | 4 | Dragon asset source, model complexity, rendering strategy | OPEN until asset test |
-| `PHASE_5_DECISIONS.md` | 5 | App structure, semantic content, sections, forms | DEFAULT; owner review |
+| `PHASE_5_DECISIONS.md` | 5 | App structure, semantic content, sections, forms | COMPLETE — Gate 5 owner-approved |
 | `PHASE_6_DECISIONS.md` | 6 | Scene choreography, pointer behavior, scroll motion, fallbacks | DEFAULT; owner review |
 | `PHASE_7_DECISIONS.md` | 7 | Device matrix, accessibility, performance budgets, defect severity | DEFAULT; owner review |
 | `PHASE_8_DECISIONS.md` | 8 | Hosting, domain, analytics, legal pages, award submission | OWNER APPROVAL REQUIRED |
@@ -80,6 +80,7 @@ OPEN (not yet known — do not invent), OWNER APPROVAL REQUIRED.
 | `complete phases/PHASE_2_COMPLETION.md` | Phase 2 completion (Gate 2) and handoffs. |
 | `complete phases/PHASE_3_COMPLETION.md` | Phase 3 completion (Gate 3) and open items. |
 | `complete phases/PHASE_4_COMPLETION.md` | Phase 4 prototype completion (Gate 4 owner-approved; Phase 5 approved). |
+| `complete phases/PHASE_5_COMPLETION.md` | Phase 5 core build completion (Gate 5 owner-approved; real content C-03/C-06 open). |
 
 ## Per-phase limitations (what the agent cannot do)
 
