@@ -5,7 +5,7 @@ import { gsap } from 'gsap'
 import * as THREE from 'three'
 import { SCENE_TARGETS, type SceneState } from './choreography'
 
-const MODEL_URL = '/models/dragon.glb'
+const MODEL_URL = `${import.meta.env.BASE_URL}models/dragon.glb`
 
 type Pose = { x: number; y: number; z: number; rotationY: number; scale: number }
 
