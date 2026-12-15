@@ -21,7 +21,7 @@ This file is the central source of truth for decisions across all eight phases.
 | B-06 | Futuristic colorful palette with multiple vibrant hues | LOCKED |
 | B-07 | Dark foundation with controlled cyan, blue, violet, magenta, orange, and warm highlights | DEFAULT |
 | B-08 | Dragon should feel intelligent, elegant, powerful, and futuristic—not horror or cartoon style | DEFAULT |
-| B-09 | Exact dragon anatomy, model, rig, and final color/material treatment | OPEN; Phase 4 prototype |
+| B-09 | Exact dragon anatomy, model, rig, and final color/material treatment | OPEN; candidate identified — "European Dragon" (Nonexistent 101, CC-BY-4.0); see `docs/research/ASSET_EVALUATION.md`. Owner approval + attribution pending; final bespoke look may need rework. |
 | B-10 | No imitation of another site's distinctive art, copy, or signature interaction | LOCKED |
 
 ## B. Content and business
