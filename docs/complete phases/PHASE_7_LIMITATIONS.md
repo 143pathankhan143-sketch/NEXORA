@@ -28,6 +28,6 @@ deployment or infrastructure changes, no third-party asset purchase, no producti
 without owner approval. (See PHASE_1 / PHASE_8.)
 
 ## Owner actions required
-- Run the build on the Intel laptop + a phone; share FPS / Lighthouse (sets P-06 budgets).
+- Test the live site on Intel laptop + a mid-range phone; share browser, viewport, FPS / Lighthouse observations (sets P-06 budgets).
 - Commission a human a11y audit if a formal WCAG claim is needed.
 - Approve at Gate 7.

@@ -19,6 +19,12 @@ export function ContactForm() {
     return e
   }
 
+  function updateField(field: keyof typeof values, value: string) {
+    setValues((current) => ({ ...current, [field]: value }))
+    if (field !== 'type') setErrors((current) => ({ ...current, [field]: undefined }))
+    setSent(false)
+  }
+
   function onSubmit(ev: FormEvent) {
     ev.preventDefault()
     const e = validate()
@@ -26,7 +32,7 @@ export function ContactForm() {
     if (Object.keys(e).length > 0) {
       setSent(false)
       const firstInvalid = e.name ? 'name' : e.email ? 'email' : 'message'
-      document.getElementById(firstInvalid)?.focus()
+      window.requestAnimationFrame(() => document.getElementById(firstInvalid)?.focus())
       return
     }
     // No backend configured yet (C-07 provider pending owner approval).
@@ -49,10 +55,10 @@ export function ContactForm() {
           value={values.name}
           aria-invalid={!!errors.name}
           aria-describedby={errors.name ? 'name-err' : undefined}
-          onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))}
+          onChange={(e) => updateField('name', e.target.value)}
         />
         {errors.name && (
-          <p id="name-err" className="mt-1 text-sm text-orange">
+          <p id="name-err" className="mt-1 text-sm text-orange" aria-live="polite">
             {errors.name}
           </p>
         )}
@@ -66,11 +72,13 @@ export function ContactForm() {
           id="email"
           name="email"
           type="email"
+          autoComplete="email"
+          required
           className={FIELD}
           value={values.email}
           aria-invalid={!!errors.email}
           aria-describedby={errors.email ? 'email-err' : undefined}
-          onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))}
+          onChange={(e) => updateField('email', e.target.value)}
         />
         {errors.email && (
           <p id="email-err" className="mt-1 text-sm text-orange" aria-live="polite">
@@ -88,7 +96,7 @@ export function ContactForm() {
           name="type"
           className={FIELD}
           value={values.type}
-          onChange={(e) => setValues((v) => ({ ...v, type: e.target.value }))}
+          onChange={(e) => updateField('type', e.target.value)}
         />
       </div>
 
@@ -100,11 +108,12 @@ export function ContactForm() {
           id="message"
           name="message"
           rows={4}
+          required
           className={FIELD}
           value={values.message}
           aria-invalid={!!errors.message}
           aria-describedby={errors.message ? 'message-err' : undefined}
-          onChange={(e) => setValues((v) => ({ ...v, message: e.target.value }))}
+          onChange={(e) => updateField('message', e.target.value)}
         />
         {errors.message && (
           <p id="message-err" className="mt-1 text-sm text-orange">
@@ -127,8 +136,7 @@ export function ContactForm() {
 
       {sent && (
         <p role="status" className="text-sm text-cyan">
-          Thanks! This is a concept form, so nothing was actually sent. We’ll connect a real
-          endpoint soon.
+          Demo validation passed. No message was sent.
         </p>
       )}
     </form>
