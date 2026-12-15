@@ -1,5 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { DragonScene } from './scenes/DragonScene'
+import { Nav } from './components/Nav'
+import { Footer } from './components/Footer'
+import { ContactForm } from './components/ContactForm'
+import { ServiceCard } from './components/ServiceCard'
+import { ProjectCard } from './components/ProjectCard'
+import { NAV_LINKS, SERVICES, PROCESS, PROJECTS } from './content'
 
 function hasWebGL(): boolean {
   try {
@@ -13,6 +19,25 @@ function hasWebGL(): boolean {
   }
 }
 
+function Section({
+  id,
+  children,
+  className = '',
+}: {
+  id?: string
+  children: ReactNode
+  className?: string
+}) {
+  return (
+    <section
+      id={id}
+      className={`relative scroll-mt-24 px-[var(--page-gutter)] py-[var(--section-space)] ${className}`}
+    >
+      <div className="mx-auto max-w-[80rem]">{children}</div>
+    </section>
+  )
+}
+
 export default function App() {
   const [mode, setMode] = useState<'loading' | '3d' | 'fallback'>('loading')
 
@@ -23,59 +48,155 @@ export default function App() {
 
   return (
     <div className="relative">
+      {/* 3D dragon layer (fixed, behind content). Never carries essential text. */}
       {mode === '3d' && <DragonScene />}
 
-      {/* Static fallback background when WebGL is unavailable or reduced motion is on.
-          NOTE: replace the gradient with a rendered poster image of the dragon (public/models/dragon-poster.webp). */}
+      {/* Static fallback when WebGL is unavailable or reduced motion is on. */}
       {mode === 'fallback' && (
         <div
-          className="fixed inset-0 -z-10"
+          className="fixed inset-0"
           style={{
             background:
               'radial-gradient(120% 120% at 50% 0%, #1B2340 0%, #080914 60%)',
           }}
+          aria-hidden
         />
       )}
 
-      {/* Semantic HTML content layer — owns all text, nav, and CTAs (never the canvas). */}
+      {/* Readability vignette: keeps the dragon visible in the centre while
+          darkening edges so text panels stay legible. Sits above canvas, below content. */}
+      <div
+        className="pointer-events-none fixed inset-0 z-[1] bg-[radial-gradient(120%_120%_at_50%_35%,transparent_35%,rgba(8,9,20,0.82)_100%)]"
+        aria-hidden
+      />
+
+      <Nav />
+
       <main className="relative z-10">
-        <section className="min-h-screen flex flex-col items-center justify-center text-center px-6">
-          <p className="text-cyan text-sm tracking-[0.3em] uppercase">NEXORA</p>
-          <h1 className="text-5xl md:text-7xl font-bold mt-4 max-w-3xl leading-tight">
-            Beyond Digital.
-            <br />
-            Beyond Ordinary.
-          </h1>
-          <p className="text-muted mt-6 max-w-xl">
-            A dragon-led, immersive digital experience for a creative agency.
-            Scroll to watch the creature turn.
+        {/* HERO */}
+        <section
+          id="top"
+          className="relative flex min-h-screen items-center px-[var(--page-gutter)]"
+        >
+          <div className="mx-auto w-full max-w-[80rem]">
+            <div className="max-w-2xl rounded-3xl bg-bg/30 px-8 py-10 backdrop-blur-sm md:px-12 md:py-14">
+              <p className="text-sm uppercase tracking-[0.3em] text-cyan">NEXORA</p>
+              <h1 className="mt-4 text-5xl font-bold leading-[0.98] text-ink md:text-7xl">
+                Beyond Digital.
+                <br />
+                Beyond Ordinary.
+              </h1>
+              <p className="mt-6 max-w-xl text-lg text-muted">
+                A dragon-led immersive studio. We design and build websites, products, and
+                interactive 3D that feel alive — without losing clarity.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <a
+                  href="#work"
+                  className="rounded-full bg-cyan px-6 py-3 font-semibold text-bg"
+                >
+                  Explore Work
+                </a>
+                <a
+                  href="#contact"
+                  className="rounded-full border border-white/25 px-6 py-3 text-ink"
+                >
+                  Start a Project
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ABOUT */}
+        <Section id="about">
+          <div className="grid items-center gap-10 md:grid-cols-2">
+            <div className="rounded-3xl border border-white/10 bg-bg/40 p-8 backdrop-blur-sm md:p-10">
+              <p className="text-sm uppercase tracking-[0.3em] text-cyan">Who we are</p>
+              <h2 className="mt-3 text-3xl font-bold text-ink md:text-4xl">
+                A studio built around a creature.
+              </h2>
+              <p className="mt-5 leading-relaxed text-muted">
+                NEXORA is a concept creative studio exploring how a single recurring character
+                can carry a whole brand world. We pair cinematic 3D with clear, accessible
+                product thinking.
+              </p>
+              <p className="mt-4 text-sm text-subtle">
+                Placeholder copy — replace with the owner’s real story (C-03 / C-06).
+              </p>
+            </div>
+            <div aria-hidden className="hidden md:block" />
+          </div>
+        </Section>
+
+        {/* SERVICES */}
+        <Section id="services">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="text-sm uppercase tracking-[0.3em] text-cyan">What we do</p>
+              <h2 className="mt-3 text-3xl font-bold text-ink md:text-4xl">Services</h2>
+            </div>
+            <p className="text-xs text-subtle">Proposed list — confirm with owner (C-03).</p>
+          </div>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {SERVICES.map((s) => (
+              <ServiceCard key={s.title} service={s} />
+            ))}
+          </div>
+        </Section>
+
+        {/* WORK */}
+        <Section id="work">
+          <p className="text-sm uppercase tracking-[0.3em] text-cyan">Selected work</p>
+          <h2 className="mt-3 text-3xl font-bold text-ink md:text-4xl">Work</h2>
+          <p className="mt-3 text-sm text-subtle">
+            Concept projects shown for layout only — no real client work yet.
           </p>
-          <div className="mt-8 flex flex-wrap gap-4 justify-center">
-            <a href="#work" className="px-6 py-3 rounded-full bg-cyan text-bg font-semibold">
-              Explore Work
-            </a>
-            <a href="#contact" className="px-6 py-3 rounded-full border border-white/20">
-              Start a Project
-            </a>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2">
+            {PROJECTS.map((p) => (
+              <ProjectCard key={p.title} project={p} />
+            ))}
           </div>
-        </section>
+        </Section>
 
-        <section id="work" className="min-h-screen flex items-center justify-center px-6">
-          <div className="max-w-2xl text-center">
-            <h2 className="text-3xl font-bold">Selected Work</h2>
-            <p className="text-muted mt-4">
-              Real projects only, or clearly labeled concept work.
-            </p>
-          </div>
-        </section>
+        {/* PROCESS */}
+        <Section id="process">
+          <p className="text-sm uppercase tracking-[0.3em] text-cyan">How we work</p>
+          <h2 className="mt-3 text-3xl font-bold text-ink md:text-4xl">Process</h2>
+          <ol className="mt-10 grid gap-8 md:grid-cols-5">
+            {PROCESS.map((s) => (
+              <li key={s.n}>
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-cyan/50 font-semibold text-cyan">
+                  {s.n}
+                </span>
+                <h3 className="mt-3 text-base font-semibold text-ink">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{s.desc}</p>
+              </li>
+            ))}
+          </ol>
+        </Section>
 
-        <section id="contact" className="min-h-screen flex items-center justify-center px-6">
-          <div className="max-w-xl text-center">
-            <h2 className="text-3xl font-bold">Start a project</h2>
-            <p className="text-muted mt-4">Tell us what you&apos;re building.</p>
+        {/* CONTACT */}
+        <Section id="contact">
+          <div className="grid gap-10 md:grid-cols-2">
+            <div>
+              <p className="text-sm uppercase tracking-[0.3em] text-cyan">Start a project</p>
+              <h2 className="mt-3 text-3xl font-bold text-ink md:text-4xl">Let’s talk</h2>
+              <p className="mt-4 max-w-md text-muted">
+                Tell us what you’re building. This is a demo form — nothing is sent yet.
+              </p>
+              <p className="mt-4 text-sm text-subtle">
+                Real contact details (email, WhatsApp) to be added by owner (C-06).
+              </p>
+            </div>
+            <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 md:p-8">
+              <ContactForm />
+            </div>
           </div>
-        </section>
+        </Section>
       </main>
+
+      <Footer />
     </div>
   )
 }
