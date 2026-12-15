@@ -109,7 +109,7 @@ export default function App() {
           className="relative flex min-h-screen items-center px-[var(--page-gutter)]"
         >
           <div className="mx-auto w-full max-w-[80rem]">
-            <div className="max-w-2xl rounded-3xl bg-bg/30 px-8 py-10 backdrop-blur-sm md:px-12 md:py-14">
+            <div className="max-w-2xl rounded-3xl bg-bg/30 px-8 py-10 md:px-12 md:py-14">
               <p className="text-sm uppercase tracking-[0.3em] text-cyan">NEXORA</p>
               <h1 className="mt-4 text-5xl font-bold leading-[0.98] text-ink md:text-7xl">
                 Beyond Digital.
@@ -141,7 +141,7 @@ export default function App() {
         {/* ABOUT */}
         <Section id="about">
           <div className="grid items-center gap-10 md:grid-cols-2">
-            <div className="rounded-3xl border border-white/10 bg-bg/40 p-8 backdrop-blur-sm md:p-10">
+            <div className="rounded-3xl border border-white/10 bg-bg/40 p-8 md:p-10">
               <p className="text-sm uppercase tracking-[0.3em] text-cyan">Who we are</p>
               <h2 className="mt-3 text-3xl font-bold text-ink md:text-4xl">
                 A studio built around a creature.
