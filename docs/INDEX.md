@@ -45,21 +45,30 @@ OPEN (not yet known — do not invent), OWNER APPROVAL REQUIRED.
 | `DESIGN_SYSTEM.md` | v0.1 color tokens, typography scale, spacing, components, responsive + a11y rules. |
 | `TECHNICAL_ARCHITECTURE.md` | Proposed stack, app/scene structure, rendering model, performance & fallback strategy. |
 
-## Phase 2 research (in progress)
+## Phase 2 research (complete — Gate 2)
 
 | File | Purpose |
 |---|---|
-| `research/REFERENCE_BOARD.md` | 12 award-winning references, scorecard, patterns to adopt/avoid (Gate 2 input). |
+| `research/REFERENCE_BOARD.md` | 12 award-winning references, scorecard, patterns to adopt/avoid. |
 | `research/STORYBOARD.md` | Visitor journey, desktop + mobile storyboard, dragon per-section role. |
 | `research/CONTENT_INVENTORY.md` | Content inventory, motion/interaction map, fallback guardrails. |
 | `research/ASSET_EVALUATION.md` | Dragon GLB candidate ("European Dragon", CC-BY-4.0): specs, license/attribution, animation mapping, risks. |
 
-## Phase 3 design (in progress)
+## Phase 3 design (complete — Gate 3)
 
 | File | Purpose |
 |---|---|
-| `design/WIREFRAMES.md` | Desktop + mobile wireframes per section, dragon placement, a11y notes (Gate 3 draft). |
+| `design/WIREFRAMES.md` | Desktop + mobile wireframes per section, dragon placement, a11y notes. |
 | `design/COMPONENTS.md` | Component inventory with interaction states, DragonScene container, a11y checklist. |
+| `design/tokens.css` | Canonical, implementable design tokens (color, type, spacing, radii, gradient). |
+
+## Completed phase records
+
+| File | Purpose |
+|---|---|
+| `complete phases/PHASE_1_COMPLETION.md` | Phase 1 sign-off and handoffs. |
+| `complete phases/PHASE_2_COMPLETION.md` | Phase 2 completion (Gate 2) and handoffs. |
+| `complete phases/PHASE_3_COMPLETION.md` | Phase 3 completion (Gate 3) and open items. |
 
 ## Package manifest
 

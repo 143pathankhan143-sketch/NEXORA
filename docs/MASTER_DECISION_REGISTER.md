@@ -78,8 +78,8 @@ This file is the central source of truth for decisions across all eight phases.
 | Phase | Main decisions | Status |
 |---|---|---|
 | 1 | Brand, tagline, dragon-led direction, colorful palette, AI-led workflow | LOCKED |
-| 2 | Reference research, originality rules, visitor journey, storyboard | DEFAULT; owner review |
-| 3 | Design tokens, responsive layouts, content hierarchy, components | DEFAULT; owner review |
+| 2 | Reference research, originality rules, visitor journey, storyboard | COMPLETE — Gate 2 owner-approved |
+| 3 | Design tokens, responsive layouts, content hierarchy, components | COMPLETE — Gate 3 owner-approved |
 | 4 | Dragon asset source, model complexity, rig, rendering strategy | OPEN until asset test |
 | 5 | App structure, semantic content, section implementation, forms | DEFAULT; owner review |
 | 6 | Scene choreography, pointer behavior, scroll motion, fallbacks | DEFAULT; owner review |

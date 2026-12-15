@@ -13,9 +13,10 @@ written yet.
 
 | Item | State |
 |---|---|
-| Phase 1 — Foundation & creative direction | ✅ Complete (this package) |
-| Phase 2 — Research & experience strategy | ⏳ Next (reference board + storyboard) |
-| Phase 3–8 | ⏳ Planned |
+| Phase 1 — Foundation & creative direction | ✅ Complete (Gate 1) |
+| Phase 2 — Research & experience strategy | ✅ Complete (Gate 2) |
+| Phase 3 — Design system & wireframes | ✅ Complete (Gate 3) |
+| Phase 4–8 | ⏳ Planned |
 
 ## Repository structure
 
@@ -66,6 +67,7 @@ decision register before assuming any default is final.
 
 ## Next step
 
-Begin **Phase 2**: build an 8–12 site reference board and a desktop + mobile storyboard,
-then submit for owner review at Gate 2. In parallel, de-risk the central dragon asset with
-a small React Three Fiber prototype on the target hardware.
+Phases 1–3 are complete (Gates 1–3). **Phase 4 — 3D Asset & Technical Prototype** is next
+(not started): prove the dragon-led experience on the target hardware, finalize the
+asset/license (CC-BY-4.0 attribution for "European Dragon" by Nonexistent 101), and measure
+a performance baseline before the Phase 5 core build.
