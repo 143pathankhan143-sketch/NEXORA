@@ -10,7 +10,7 @@ export function Nav() {
         className="mx-auto flex max-w-[80rem] items-center justify-between px-[var(--page-gutter)] py-4"
         aria-label="Primary"
       >
-        <a href="#top" className="text-lg font-bold tracking-[0.25em] text-ink">
+        <a href="#hero" className="text-lg font-bold tracking-[0.25em] text-ink">
           NEXORA
         </a>
 

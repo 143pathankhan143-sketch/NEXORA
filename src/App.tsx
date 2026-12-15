@@ -48,6 +48,10 @@ export default function App() {
 
   return (
     <div className="relative">
+      <a href="#hero" className="skip-link">
+        Skip to content
+      </a>
+
       {/* 3D dragon layer (fixed, behind content). Never carries essential text. */}
       {mode === '3d' && <DragonScene />}
 
@@ -75,7 +79,7 @@ export default function App() {
       <main className="relative z-10">
         {/* HERO */}
         <section
-          id="top"
+          id="hero"
           className="relative flex min-h-screen items-center px-[var(--page-gutter)]"
         >
           <div className="mx-auto w-full max-w-[80rem]">
