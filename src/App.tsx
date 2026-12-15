@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useSceneState } from './scenes/SceneContext'
 import { Nav } from './components/Nav'
 import { Footer } from './components/Footer'
@@ -46,6 +46,7 @@ function Section({
 export default function App() {
   const [mode, setMode] = useState<'loading' | '3d' | 'fallback'>('loading')
   const sceneState = useSceneState()
+  const handleContextLost = useCallback(() => setMode('fallback'), [])
 
   useEffect(() => {
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -75,7 +76,7 @@ export default function App() {
           }
         >
           <Suspense fallback={null}>
-            <DragonScene sceneState={sceneState} onContextLost={() => setMode('fallback')} />
+            <DragonScene sceneState={sceneState} onContextLost={handleContextLost} />
           </Suspense>
         </SceneErrorBoundary>
       )}

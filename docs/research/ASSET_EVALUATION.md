@@ -14,7 +14,8 @@
 | License | **CC-BY-4.0** — https://creativecommons.org/licenses/by/4.0/ |
 | Generator | Sketchfab-13.83.0 |
 | Format | glTF Binary (GLB), glTF 2.0 |
-| Files in repo | `public/models/dragon.glb` (8.6 MB) · `public/models/dragon-high.7z` (22.9 MB, contains hi-res `european_dragon.glb` 28.7 MB) |
+| Runtime GLB SHA-256 | `74836057bcc9551659474c89e7e0576156962b0ece6f99602036b4e3888ea02f` |
+| Files in repo | `public/models/dragon.glb` (4.71 MB web-optimized runtime file) · `source-assets/dragon-high.7z` (22.9 MB source archive; excluded from web builds) |
 
 ## Geometry / rig (from GLB inspection)
 
@@ -43,8 +44,8 @@ This is an unusually good fit: the rigged clips map directly onto the recurring-
 
 ## Recommended working asset
 
-- **`public/models/dragon.glb` (8.6 MB)** = primary working asset. Compressed textures, loads fast on Intel integrated graphics + mid-range Android (satisfies P-02/P-03).
-- **`public/models/dragon-high.7z`** = hi-res **source backup only**. Do NOT load the 28.7 MB variant directly (kills initial load). Use only to re-bake sharper textures, then compress to **KTX2/Basis** before any use (TECHNICAL_ARCHITECTURE §6).
+- **`public/models/dragon.glb` (4,712,644 bytes / 4.71 MB)** = primary web-optimized runtime asset. `gltf-transform optimize` v4.5.1 reduced the original 8,997,240-byte GLB by 47.6% using quantized geometry/animation attributes and lossless keyframe resampling. Embedded PNG textures and material assignments were retained unchanged. This reduces transfer size; it does not establish target-device load time or FPS.
+- **`source-assets/dragon-high.7z`** = hi-res **source backup only**, kept outside `public/` so it is not copied into the website deployment. Do NOT load the 28.7 MB variant directly. Use only to re-bake sharper textures, then compress to **KTX2/Basis** before any future use (TECHNICAL_ARCHITECTURE §6).
 
 ## License register (CC-BY-4.0 — attribution REQUIRED)
 
@@ -54,14 +55,20 @@ CC-BY-4.0 permits commercial use **provided attribution is given**. Required cre
 > Source: https://sketchfab.com/3d-models/european-dragon-82f393a2e6c048ad80c171ce3b3a7b87
 > License: https://creativecommons.org/licenses/by/4.0/
 
-If NEXORA modifies the model (re-texturing to the futuristic/iridescent look), the credit must also state that modifications were made.
+The current web-delivery file has been modified for performance: geometry and animation attributes were quantized and animation keys resampled/deduplicated; embedded textures and material assignments were retained unchanged. The site footer identifies these modifications. Any future re-texturing/material changes must be added to the credit as well.
+
+Reproducible optimization command (output written outside the repo, then reviewed/copied into `public/models/dragon.glb`):
+
+```sh
+npx --yes --package=@gltf-transform/cli@4.5.1 gltf-transform optimize public/models/dragon.glb /tmp/dragon-optimized.glb --compress quantize --texture-compress false --simplify false --join false --instance false --palette false --flatten false
+```
 
 ## Open risks / caveats (do not treat as final art)
 
 1. **Creative fit.** `CREATIVE_DIRECTION.md` warns against "generic fantasy dragon stock appearance" and wants "elegant, futuristic, iridescent." This stock low-poly model may read as generic fantasy. Use it to **de-risk the technical prototype** (camera, animation, performance), but the final bespoke look likely needs **material/texture rework or a commissioned model**.
-2. **Performance.** Even the 8.6 MB GLB should be further optimized: Draco/Meshopt mesh compression + KTX2 textures + adaptive pixel ratio + lazy/progressive load (Phase 4 prototype must measure on the target laptop).
+2. **Performance.** Geometry/animation data are now quantized and the scene is lazy-loaded with adaptive DPR. Embedded PNG textures remain uncompressed for GPU memory; consider KTX2 only after visual/device validation. Target-laptop and Android measurements remain open in Phase 7.
 3. **Attribution must ship.** No public launch without the credit visible (owner-approved placement).
-4. **Single source of truth.** Both repo files are the same model; keep only `dragon.glb` as the runtime asset and `dragon-high.7z` as archived source to avoid duplication.
+4. **Runtime/archive separation.** `public/models/` contains only the runtime GLB; the hi-res archive remains under `source-assets/` and is excluded from deployment output.
 
 ## Decision register link
 

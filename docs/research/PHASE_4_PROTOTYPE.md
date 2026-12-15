@@ -34,7 +34,7 @@ We followed the recommended order and chose **option 1 — an existing commercia
 - **License:** CC-BY-4.0 — https://creativecommons.org/licenses/by/4.0/
 - **Required credit (footer + register):** "European Dragon" by Nonexistent 101, licensed under CC-BY-4.0, with source link.
 - **If modified** (re-texturing to the futuristic look): credit must also state modifications were made.
-- Source files: `public/models/dragon.glb` (working) + `public/models/dragon-high.7z` (hi-res source backup).
+- At Phase 4: `public/models/dragon.glb` (working) + `public/models/dragon-high.7z` (hi-res source backup). In Phase 7 the archive moved to `source-assets/dragon-high.7z` so it is excluded from deployment output.
 
 ## 4. Prototype built
 

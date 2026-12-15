@@ -54,7 +54,7 @@ export function Footer() {
           >
             CC BY 4.0
           </a>
-          . No modifications to the model yet.
+          . Web-optimized: geometry and animation data quantized; embedded textures/materials unchanged.
         </p>
       </div>
     </footer>
