@@ -80,7 +80,7 @@ This file is the central source of truth for decisions across all eight phases.
 | 1 | Brand, tagline, dragon-led direction, colorful palette, AI-led workflow | LOCKED |
 | 2 | Reference research, originality rules, visitor journey, storyboard | COMPLETE — Gate 2 owner-approved |
 | 3 | Design tokens, responsive layouts, content hierarchy, components | COMPLETE — Gate 3 owner-approved |
-| 4 | Dragon asset source, model complexity, rig, rendering strategy | OPEN until asset test |
+| 4 | Dragon asset source, model complexity, rig, rendering strategy | PROTOTYPE BUILT — candidate "European Dragon" (CC-BY-4.0); Gate 4 owner review pending |
 | 5 | App structure, semantic content, section implementation, forms | DEFAULT; owner review |
 | 6 | Scene choreography, pointer behavior, scroll motion, fallbacks | DEFAULT; owner review |
 | 7 | Device matrix, accessibility, performance budgets, bug severity | DEFAULT; owner review |

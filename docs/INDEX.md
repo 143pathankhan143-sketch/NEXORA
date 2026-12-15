@@ -62,6 +62,16 @@ OPEN (not yet known — do not invent), OWNER APPROVAL REQUIRED.
 | `design/COMPONENTS.md` | Component inventory with interaction states, DragonScene container, a11y checklist. |
 | `design/tokens.css` | Canonical, implementable design tokens (color, type, spacing, radii, gradient). |
 
+## Phase 4 prototype (in review — Gate 4)
+
+| File | Purpose |
+|---|---|
+| `research/PHASE_4_PROTOTYPE.md` | Asset comparison, license register, prototype notes, perf baseline, fallback. |
+| `src/scenes/DragonScene.tsx` | One canvas: adaptive DPR, FPS stats, scroll + idle. |
+| `src/scenes/DragonModel.tsx` | GLB load, idle animation, scroll rotation, pointer parallax. |
+| `src/scenes/SceneLighting.tsx` | Lights + offline RoomEnvironment IBL. |
+| `src/App.tsx` | HTML content layer + WebGL/reduced-motion fallback. |
+
 ## Completed phase records
 
 | File | Purpose |
@@ -69,6 +79,7 @@ OPEN (not yet known — do not invent), OWNER APPROVAL REQUIRED.
 | `complete phases/PHASE_1_COMPLETION.md` | Phase 1 sign-off and handoffs. |
 | `complete phases/PHASE_2_COMPLETION.md` | Phase 2 completion (Gate 2) and handoffs. |
 | `complete phases/PHASE_3_COMPLETION.md` | Phase 3 completion (Gate 3) and open items. |
+| `complete phases/PHASE_4_COMPLETION.md` | Phase 4 prototype completion (Gate 4 pending owner review). |
 
 ## Package manifest
 
