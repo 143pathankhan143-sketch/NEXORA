@@ -87,18 +87,15 @@ export default function App() {
         {/* HERO */}
         <section
           id="hero"
-          className="relative flex min-h-[94svh] items-center px-[var(--page-gutter)] pb-16 pt-24"
+          className="relative flex min-h-screen items-center px-[var(--page-gutter)]"
         >
           <div className="mx-auto w-full max-w-[80rem]">
-            <div className="hero-panel max-w-3xl rounded-[2rem] border border-white/[0.08] bg-bg/45 px-7 py-9 shadow-2xl shadow-black/20 backdrop-blur-md md:px-12 md:py-12">
-              <p className="inline-flex items-center gap-2 rounded-full border border-cyan/20 bg-cyan/[0.06] px-3 py-1.5 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-cyan">
-                <span className="h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_10px_rgba(53,217,255,0.9)]" />
-                Independent studio concept
-              </p>
-              <h1 className="mt-6 text-[clamp(3rem,8vw,6.5rem)] font-bold leading-[0.91] tracking-[-0.055em] text-ink">
+            <div className="max-w-2xl rounded-3xl bg-bg/30 px-8 py-10 backdrop-blur-sm md:px-12 md:py-14">
+              <p className="text-sm uppercase tracking-[0.3em] text-cyan">NEXORA</p>
+              <h1 className="mt-4 text-5xl font-bold leading-[0.98] text-ink md:text-7xl">
                 Beyond Digital.
                 <br />
-                <span className="text-gradient">Beyond Ordinary.</span>
+                Beyond Ordinary.
               </h1>
               <p className="mt-6 max-w-xl text-lg text-muted">
                 A dragon-led immersive studio. We design and build websites, products, and
@@ -107,25 +104,19 @@ export default function App() {
               <div className="mt-8 flex flex-wrap gap-4">
                 <a
                   href="#work"
-                  className="inline-flex items-center gap-2 rounded-full bg-cyan px-6 py-3 font-semibold text-bg transition-all hover:-translate-y-0.5 hover:bg-[#69e4ff]"
+                  className="rounded-full bg-cyan px-6 py-3 font-semibold text-bg"
                 >
-                  Explore Work <span aria-hidden="true">↓</span>
+                  Explore Work
                 </a>
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.03] px-6 py-3 text-ink transition-colors hover:border-cyan/40 hover:bg-white/[0.07]"
+                  className="rounded-full border border-white/25 px-6 py-3 text-ink"
                 >
-                  Start a Project <span aria-hidden="true" className="text-cyan">↗</span>
+                  Start a Project
                 </a>
               </div>
             </div>
           </div>
-          <a
-            href="#about"
-            className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 items-center gap-3 text-[0.6rem] uppercase tracking-[0.24em] text-subtle transition-colors hover:text-cyan sm:inline-flex"
-          >
-            Scroll to explore <span aria-hidden="true" className="text-base">↓</span>
-          </a>
         </section>
 
         {/* ABOUT */}
@@ -145,23 +136,7 @@ export default function App() {
                 Placeholder copy — replace with the owner’s real story (C-03 / C-06).
               </p>
             </div>
-            <div className="about-orbit relative flex min-h-[20rem] items-center justify-center overflow-hidden rounded-[2rem] border border-white/[0.08] bg-gradient-to-br from-[#11162b]/90 via-[#0b0d1b]/80 to-[#17102a]/90 p-8" role="img" aria-label="Abstract orbit illustration: one recurring character connects the experience">
-              <div aria-hidden="true" className="about-orbit__ring about-orbit__ring--outer" />
-              <div aria-hidden="true" className="about-orbit__ring about-orbit__ring--middle" />
-              <div aria-hidden="true" className="about-orbit__ring about-orbit__ring--inner" />
-              <span aria-hidden="true" className="about-orbit__node about-orbit__node--one" />
-              <span aria-hidden="true" className="about-orbit__node about-orbit__node--two" />
-              <div className="relative z-10 flex h-24 w-24 items-center justify-center rounded-full border border-cyan/25 bg-bg/70 shadow-[0_0_60px_rgba(69,107,255,0.2)]">
-                <span className="text-2xl font-bold tracking-[0.2em] text-gradient">N</span>
-              </div>
-              <div className="absolute bottom-5 left-6 right-6 flex items-end justify-between gap-4">
-                <div>
-                  <p className="text-[0.6rem] uppercase tracking-[0.2em] text-cyan">One recurring character</p>
-                  <p className="mt-1 text-xs text-muted">A thread through the experience</p>
-                </div>
-                <span className="font-mono text-[0.6rem] tracking-widest text-subtle">N / 01</span>
-              </div>
-            </div>
+            <div aria-hidden className="hidden md:block" />
           </div>
         </Section>
 
@@ -175,8 +150,8 @@ export default function App() {
             <p className="text-xs text-subtle">Proposed list — confirm with owner (C-03).</p>
           </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((service, index) => (
-              <ServiceCard key={service.title} service={service} index={index} />
+            {SERVICES.map((s) => (
+              <ServiceCard key={s.title} service={s} />
             ))}
           </div>
         </Section>
@@ -185,12 +160,12 @@ export default function App() {
         <Section id="work">
           <p className="text-sm uppercase tracking-[0.3em] text-cyan">Selected work</p>
           <h2 className="mt-3 text-3xl font-bold text-ink md:text-4xl">Work</h2>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-subtle">
-            Concept-only explorations with illustrative artwork — no real client work is represented.
+          <p className="mt-3 text-sm text-subtle">
+            Concept projects shown for layout only — no real client work yet.
           </p>
           <div className="mt-10 grid gap-5 sm:grid-cols-2">
-            {PROJECTS.map((project, index) => (
-              <ProjectCard key={project.title} project={project} index={index} />
+            {PROJECTS.map((p) => (
+              <ProjectCard key={p.title} project={p} />
             ))}
           </div>
         </Section>
@@ -199,15 +174,14 @@ export default function App() {
         <Section id="process">
           <p className="text-sm uppercase tracking-[0.3em] text-cyan">How we work</p>
           <h2 className="mt-3 text-3xl font-bold text-ink md:text-4xl">Process</h2>
-          <ol className="process-track relative mt-10 grid gap-8 md:grid-cols-5">
-            {PROCESS.map((step, index) => (
-              <li key={step.n} className="relative">
-                <span className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border border-cyan/35 bg-bg font-mono text-xs font-semibold text-cyan shadow-[0_0_24px_rgba(53,217,255,0.08)]">
-                  {String(step.n).padStart(2, '0')}
+          <ol className="mt-10 grid gap-8 md:grid-cols-5">
+            {PROCESS.map((s) => (
+              <li key={s.n}>
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-cyan/50 font-semibold text-cyan">
+                  {s.n}
                 </span>
-                <p className="mt-5 text-[0.6rem] uppercase tracking-[0.2em] text-subtle">Step {index + 1}</p>
-                <h3 className="mt-2 text-base font-semibold text-ink">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{step.desc}</p>
+                <h3 className="mt-3 text-base font-semibold text-ink">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{s.desc}</p>
               </li>
             ))}
           </ol>

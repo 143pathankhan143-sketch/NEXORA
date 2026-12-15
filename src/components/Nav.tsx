@@ -5,29 +5,20 @@ export function Nav() {
   const [open, setOpen] = useState(false)
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-bg/65 backdrop-blur-xl">
+    <header className="fixed top-0 inset-x-0 z-50">
       <nav
-        className="mx-auto flex max-w-[80rem] items-center justify-between px-[var(--page-gutter)] py-3"
+        className="mx-auto flex max-w-[80rem] items-center justify-between px-[var(--page-gutter)] py-4"
         aria-label="Primary"
       >
-        <a href="#hero" className="group inline-flex items-center gap-3 text-ink">
-          <span
-            aria-hidden="true"
-            className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan/20 to-violet/25 text-sm font-black text-cyan ring-1 ring-white/10 transition-transform group-hover:rotate-6"
-          >
-            N
-          </span>
-          <span className="text-base font-bold tracking-[0.22em]">NEXORA</span>
+        <a href="#hero" className="text-lg font-bold tracking-[0.25em] text-ink">
+          NEXORA
         </a>
 
-        <ul className="hidden items-center gap-7 text-sm md:flex">
-          {NAV_LINKS.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="nav-link text-muted transition-colors hover:text-ink"
-              >
-                {link.label}
+        <ul className="hidden md:flex items-center gap-8 text-sm">
+          {NAV_LINKS.map((l) => (
+            <li key={l.href}>
+              <a href={l.href} className="text-muted transition-colors hover:text-ink">
+                {l.label}
               </a>
             </li>
           ))}
@@ -35,49 +26,47 @@ export function Nav() {
 
         <a
           href="#contact"
-          className="hidden items-center gap-2 rounded-full border border-cyan/30 bg-cyan/10 px-4 py-2 text-sm font-semibold text-cyan transition-all hover:border-cyan/60 hover:bg-cyan/15 md:inline-flex"
+          className="hidden md:inline-flex px-5 py-2 rounded-full bg-cyan text-bg font-semibold text-sm"
         >
-          Start a Project <span aria-hidden="true">↗</span>
+          Start a Project
         </a>
 
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] text-ink transition-colors hover:border-cyan/40 hover:bg-white/[0.08] md:hidden"
+          className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-ink"
           aria-expanded={open}
           aria-controls="mobile-menu"
-          aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
-          onClick={() => setOpen((value) => !value)}
+          aria-label="Toggle navigation menu"
+          onClick={() => setOpen((v) => !v)}
         >
-          <span aria-hidden="true" className="text-lg leading-none">
-            {open ? '×' : '☰'}
-          </span>
+          <span aria-hidden>{open ? '✕' : '☰'}</span>
         </button>
       </nav>
 
       {open && (
         <div
           id="mobile-menu"
-          className="border-t border-white/[0.06] bg-bg/95 shadow-2xl shadow-black/30 backdrop-blur-xl md:hidden"
+          className="md:hidden border-t border-white/10 bg-bg-elevated/95 backdrop-blur"
         >
-          <ul className="mx-auto flex max-w-[80rem] flex-col px-[var(--page-gutter)] py-3">
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
+          <ul className="flex flex-col px-[var(--page-gutter)] py-4">
+            {NAV_LINKS.map((l) => (
+              <li key={l.href}>
                 <a
-                  href={link.href}
+                  href={l.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-lg px-3 py-3 text-ink transition-colors hover:bg-white/[0.05] hover:text-cyan"
+                  className="block py-3 text-ink"
                 >
-                  {link.label}
+                  {l.label}
                 </a>
               </li>
             ))}
-            <li className="mt-2 border-t border-white/10 pt-2">
+            <li>
               <a
                 href="#contact"
                 onClick={() => setOpen(false)}
-                className="block rounded-lg px-3 py-3 font-semibold text-cyan transition-colors hover:bg-cyan/10"
+                className="block py-3 font-semibold text-cyan"
               >
-                Start a Project <span aria-hidden="true">↗</span>
+                Start a Project
               </a>
             </li>
           </ul>

@@ -9,11 +9,7 @@
 html,
 body,
 #root {
-  min-height: 100%;
-}
-
-html {
-  scroll-padding-top: 5rem;
+  height: 100%;
 }
 
 body {
@@ -29,178 +25,19 @@ body {
     scroll-behavior: smooth;
   }
 
-  ::selection {
-    background: rgba(53, 217, 255, 0.28);
-    color: #f5f6ff;
-  }
-
-  :focus-visible {
-    outline: 2px solid #35d9ff;
-    outline-offset: 4px;
-  }
-
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
     }
-
-    *,
-    *::before,
-    *::after {
-      scroll-behavior: auto !important;
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
   }
 }
 
-/* Brand gradient text for key moments. */
+/* Brand gradient text for key moments (hero / section titles / CTA accents). */
 .text-gradient {
-  background-image: linear-gradient(110deg, #35d9ff 4%, #8a4dff 56%, #f04dce 100%);
+  background-image: var(--gradient-brand);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-
-.nav-link {
-  position: relative;
-  padding-block: 0.6rem;
-}
-
-.nav-link::after {
-  position: absolute;
-  right: 0;
-  bottom: 0.15rem;
-  left: 0;
-  height: 1px;
-  background: linear-gradient(90deg, #35d9ff, #8a4dff);
-  content: '';
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 180ms ease;
-}
-
-.nav-link:hover::after,
-.nav-link:focus-visible::after {
-  transform: scaleX(1);
-}
-
-/* Subtle technical grid and ambient color in the project concept artwork. */
-.project-art {
-  isolation: isolate;
-  background-color: #101326;
-}
-
-.project-art::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 26px 26px;
-  content: '';
-  mask-image: linear-gradient(to bottom, black, transparent 90%);
-}
-
-.project-art::after {
-  position: absolute;
-  z-index: -1;
-  inset: 12% 18%;
-  border-radius: 50%;
-  filter: blur(42px);
-  opacity: 0.35;
-  content: '';
-}
-
-.project-art--0 {
-  background-image: linear-gradient(140deg, #17233a, #30223d 55%, #161a30);
-}
-.project-art--0::after {
-  background: #ff8757;
-}
-.project-art--1 {
-  background-image: linear-gradient(140deg, #202040, #3b2445 55%, #14182b);
-}
-.project-art--1::after {
-  background: #f04dce;
-}
-.project-art--2 {
-  background-image: linear-gradient(140deg, #102b3c, #1c2448 55%, #121629);
-}
-.project-art--2::after {
-  background: #35d9ff;
-}
-.project-art--3 {
-  background-image: linear-gradient(140deg, #17213e, #242044 55%, #171328);
-}
-.project-art--3::after {
-  background: #8a4dff;
-}
-
-.about-orbit__ring {
-  position: absolute;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 50%;
-  transform: rotate(-28deg);
-}
-
-.about-orbit__ring--outer {
-  width: min(76%, 23rem);
-  aspect-ratio: 1.7;
-  border-color: rgba(53, 217, 255, 0.22);
-}
-
-.about-orbit__ring--middle {
-  width: min(61%, 18rem);
-  aspect-ratio: 1.7;
-  transform: rotate(38deg);
-}
-
-.about-orbit__ring--inner {
-  width: min(45%, 13rem);
-  aspect-ratio: 1.7;
-  border-color: rgba(240, 77, 206, 0.2);
-  transform: rotate(-55deg);
-}
-
-.about-orbit__node {
-  position: absolute;
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
-  box-shadow: 0 0 18px currentColor;
-}
-
-.about-orbit__node--one {
-  top: 27%;
-  right: 24%;
-  color: #35d9ff;
-  background: currentColor;
-}
-
-.about-orbit__node--two {
-  bottom: 32%;
-  left: 24%;
-  color: #f04dce;
-  background: currentColor;
-}
-
-.process-track::before {
-  position: absolute;
-  top: 1.35rem;
-  right: 9%;
-  left: 0;
-  display: none;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(53, 217, 255, 0.45), rgba(138, 77, 255, 0.2), rgba(255, 255, 255, 0.05));
-  content: '';
-}
-
-@media (min-width: 768px) {
-  .process-track::before {
-    display: block;
-  }
 }
 
 /* Accessible skip link — hidden until focused. */
