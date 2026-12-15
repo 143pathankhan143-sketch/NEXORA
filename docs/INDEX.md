@@ -1,0 +1,59 @@
+# NEXORA — Documentation Index
+
+Navigation map for the NEXORA project package. Read in the order shown under
+**Reading path**. Status tags: LOCKED (fixed), DEFAULT (recommended starting choice),
+OPEN (not yet known — do not invent), OWNER APPROVAL REQUIRED.
+
+## Reading path (recommended)
+
+1. `README.md` (repo root) — project overview and status.
+2. `docs/PROJECT_MASTER_PLAN.md` — objectives, locked decisions, 8-phase map.
+3. `docs/MASTER_DECISION_REGISTER.md` — source of truth for every decision.
+4. `docs/AI_AGENT_MASTER_INSTRUCTIONS.md` — how agents must operate.
+5. `docs/PHASE_1_COMPLETION.md` — Phase 1 sign-off and handoffs.
+6. The phase file for the current task (e.g. `docs/PHASE_2_DECISIONS.md`).
+
+## Control documents
+
+| File | Purpose |
+|---|---|
+| `PROJECT_MASTER_PLAN.md` | Master plan: objective, locked brand/experience decisions, tech defaults, phase map, truth rules. |
+| `MASTER_DECISION_REGISTER.md` | Central decision register (brand, content, tech, device, AI workflow, phase statuses). |
+| `MASTER_PROJECT.md` | Full project brief: identity, vision, objectives, audiences, IA, principles, scope, DoD. |
+| `AI_AGENT_MASTER_INSTRUCTIONS.md` | Non-negotiable agent rules, task protocol, required prompt format. |
+| `AI_AGENT_WORKFLOW.md` | Agent roles, ownership/concurrency, task & report templates, approval gates. |
+| `complete phases/PHASE_1_COMPLETION.md` | Phase 1 completion record, acceptance checks, handoffs to later phases. |
+
+## Phase decisions
+
+| File | Phase | Main decisions | Status |
+|---|---|---|---|
+| `PHASE_1_DECISIONS.md` | 1 | Brand, tagline, dragon-led direction, palette, AI workflow | LOCKED |
+| `PHASE_2_DECISIONS.md` | 2 | Reference research, journey, storyboard, motion rules | DEFAULT; owner review |
+| `PHASE_3_DECISIONS.md` | 3 | Design tokens, responsive layouts, components | DEFAULT; owner review |
+| `PHASE_4_DECISIONS.md` | 4 | Dragon asset source, model complexity, rendering strategy | OPEN until asset test |
+| `PHASE_5_DECISIONS.md` | 5 | App structure, semantic content, sections, forms | DEFAULT; owner review |
+| `PHASE_6_DECISIONS.md` | 6 | Scene choreography, pointer behavior, scroll motion, fallbacks | DEFAULT; owner review |
+| `PHASE_7_DECISIONS.md` | 7 | Device matrix, accessibility, performance budgets, defect severity | DEFAULT; owner review |
+| `PHASE_8_DECISIONS.md` | 8 | Hosting, domain, analytics, legal pages, award submission | OWNER APPROVAL REQUIRED |
+
+## Specialist / reference documents
+
+| File | Purpose |
+|---|---|
+| `CREATIVE_DIRECTION.md` | Dragon art direction, palette/lighting, environment, motion language, typography. |
+| `DESIGN_SYSTEM.md` | v0.1 color tokens, typography scale, spacing, components, responsive + a11y rules. |
+| `TECHNICAL_ARCHITECTURE.md` | Proposed stack, app/scene structure, rendering model, performance & fallback strategy. |
+
+## Phase 2 research (in progress)
+
+| File | Purpose |
+|---|---|
+| `research/REFERENCE_BOARD.md` | 12 award-winning references, scorecard, patterns to adopt/avoid (Gate 2 input). |
+| `research/STORYBOARD.md` | Visitor journey, desktop + mobile storyboard, dragon per-section role. |
+| `research/CONTENT_INVENTORY.md` | Content inventory, motion/interaction map, fallback guardrails. |
+
+## Package manifest
+
+`PACKAGE_CONTENTS.txt` (repo root) lists every file in the original
+`NEXORA_Complete_Project_All_Phases.zip` bundle.
