@@ -11,8 +11,8 @@ export function useSceneState(): SceneState {
   return useContext(SceneCtx)
 }
 
-// One scroll-to-scene coordinator. ScrollTrigger observes sections only; it
-// does not replace native scrolling, intercept wheel input, or lock the page.
+// This is the single scroll-to-scene owner. ScrollTrigger marks section
+// boundaries; a passive native-scroll sync also covers quick jumps/hash links.
 export function SceneProvider({ children }: { children: ReactNode }) {
   const [active, setActive] = useState<SceneState>('hero')
 
@@ -23,26 +23,58 @@ export function SceneProvider({ children }: { children: ReactNode }) {
     })
     if (!sections.length) return
 
-    const triggers = sections.map(({ id, element }) =>
+    let scheduledFrame = 0
+    const syncFromViewport = () => {
+      scheduledFrame = 0
+      const marker = window.innerHeight * 0.52
+      const containing = sections.find(({ element }) => {
+        const rect = element.getBoundingClientRect()
+        return rect.top <= marker && rect.bottom > marker
+      })
+      const closest = containing ?? sections.reduce((best, section) => {
+        const rect = section.element.getBoundingClientRect()
+        const distance = marker < rect.top
+          ? rect.top - marker
+          : marker > rect.bottom
+            ? marker - rect.bottom
+            : 0
+        const bestRect = best.element.getBoundingClientRect()
+        const bestDistance = marker < bestRect.top
+          ? bestRect.top - marker
+          : marker > bestRect.bottom
+            ? marker - bestRect.bottom
+            : 0
+        return distance < bestDistance ? section : best
+      })
+      setActive(closest.id)
+    }
+    const scheduleSync = () => {
+      if (!scheduledFrame) scheduledFrame = window.requestAnimationFrame(syncFromViewport)
+    }
+
+    const triggers = sections.map(({ element }) =>
       ScrollTrigger.create({
         trigger: element,
-        start: 'top 55%',
-        end: 'bottom 55%',
-        onEnter: () => setActive(id),
-        onEnterBack: () => setActive(id),
+        start: 'top 52%',
+        end: 'bottom 52%',
+        onEnter: scheduleSync,
+        onEnterBack: scheduleSync,
       }),
     )
 
-    // Honor initial browser-restored/deep-linked position.
-    const midpoint = window.innerHeight * 0.55
-    const current = sections.find(({ element }) => {
-      const rect = element.getBoundingClientRect()
-      return rect.top <= midpoint && rect.bottom > midpoint
-    })
-    if (current) setActive(current.id)
-
+    window.addEventListener('scroll', scheduleSync, { passive: true })
+    window.addEventListener('resize', scheduleSync)
+    window.addEventListener('hashchange', scheduleSync)
+    scheduleSync()
     ScrollTrigger.refresh()
-    return () => triggers.forEach((trigger) => trigger.kill())
+
+    return () => {
+      if (scheduledFrame) window.cancelAnimationFrame(scheduledFrame)
+      window.removeEventListener('scroll', scheduleSync)
+      window.removeEventListener('resize', scheduleSync)
+      window.removeEventListener('hashchange', scheduleSync)
+      triggers.forEach((trigger) => trigger.kill())
+    }
   }, [])
 
   return <SceneCtx.Provider value={active}>{children}</SceneCtx.Provider>

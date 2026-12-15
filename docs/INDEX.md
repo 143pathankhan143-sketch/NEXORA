@@ -81,7 +81,8 @@ OPEN (not yet known — do not invent), OWNER APPROVAL REQUIRED.
 | `complete phases/PHASE_3_COMPLETION.md` | Phase 3 completion (Gate 3) and open items. |
 | `complete phases/PHASE_4_COMPLETION.md` | Phase 4 prototype completion (Gate 4 owner-approved; Phase 5 approved). |
 | `complete phases/PHASE_5_COMPLETION.md` | Phase 5 core build completion (Gate 5 owner-approved; real content C-03/C-06 open). |
-| `complete phases/PHASE_6_COMPLETION.md` | Phase 6 choreography implementation complete; Gate 6 owner review and device QA pending. |
+| `complete phases/PHASE_6_COMPLETION.md` | Phase 6 choreography implementation complete; Gate 6 owner-approved. |
+| `complete phases/PHASE_6_MOTION_FOLLOWUP.md` | Follow-up clip crossfades and stronger per-section dragon movement; device visual review pending. |
 | `complete phases/PHASE_7_PROGRESS.md` | Phase 7 code-side QA progress; hardware review and Gate 7 still pending. |
 
 ## Per-phase limitations (what the agent cannot do)
