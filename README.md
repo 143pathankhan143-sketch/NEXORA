@@ -33,6 +33,21 @@ npx tsc --noEmit
 npm run build
 ```
 
+## GitHub Pages deployment
+
+The site is configured for **GitHub Pages** at [`https://143pathankhan143-sketch.github.io/NEXORA/`](https://143pathankhan143-sketch.github.io/NEXORA/).
+The repository's Pages source is already set to **GitHub Actions**. Merging changes to `main`
+triggers `.github/workflows/deploy-pages.yml`, which installs dependencies, typechecks, builds
+with the repository base path, and deploys the `dist/` artifact. No deployment secrets or paid
+hosting are required. The first deployment becomes visible after the Actions workflow completes.
+
+To test the same base-path build locally:
+
+```sh
+npm run build -- --mode github-pages
+npm run preview -- --base /NEXORA/
+```
+
 The 3D scene is lazy-loaded and split into vendor chunks. Real-device FPS / mobile performance
 still require owner testing; Three.js remains a large chunk and should be profiled during Phase 7.
 The site keeps its semantic HTML content available when WebGL is unavailable or reduced motion
