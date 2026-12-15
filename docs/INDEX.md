@@ -62,7 +62,7 @@ OPEN (not yet known — do not invent), OWNER APPROVAL REQUIRED.
 | `design/COMPONENTS.md` | Component inventory with interaction states, DragonScene container, a11y checklist. |
 | `design/tokens.css` | Canonical, implementable design tokens (color, type, spacing, radii, gradient). |
 
-## Phase 4 prototype (in review — Gate 4)
+## Phase 4 prototype (complete — Gate 4 owner-approved)
 
 | File | Purpose |
 |---|---|
@@ -79,7 +79,24 @@ OPEN (not yet known — do not invent), OWNER APPROVAL REQUIRED.
 | `complete phases/PHASE_1_COMPLETION.md` | Phase 1 sign-off and handoffs. |
 | `complete phases/PHASE_2_COMPLETION.md` | Phase 2 completion (Gate 2) and handoffs. |
 | `complete phases/PHASE_3_COMPLETION.md` | Phase 3 completion (Gate 3) and open items. |
-| `complete phases/PHASE_4_COMPLETION.md` | Phase 4 prototype completion (Gate 4 pending owner review). |
+| `complete phases/PHASE_4_COMPLETION.md` | Phase 4 prototype completion (Gate 4 owner-approved; Phase 5 approved). |
+
+## Per-phase limitations (what the agent cannot do)
+
+Honest companion to each `PHASE_X_COMPLETION.md` — records what was NOT done in the
+phase and what the AI agent is **genuinely unable** to do (hard limits), so nothing is implied
+or fabricated. One file per phase.
+
+| File | Phase | Scope |
+|---|---|---|
+| `complete phases/PHASE_1_LIMITATIONS.md` | 1 | Foundation limits (no real business facts, no award guarantee). |
+| `complete phases/PHASE_2_LIMITATIONS.md` | 2 | Research limits (no real-device / user testing). |
+| `complete phases/PHASE_3_LIMITATIONS.md` | 3 | Design limits (no final art, no on-device contrast check). |
+| `complete phases/PHASE_4_LIMITATIONS.md` | 4 | Prototype limits (no GPU FPS, no bespoke model, no deploy). |
+| `complete phases/PHASE_5_LIMITATIONS.md` | 5 | Build limits (no real content / deploy / FPS). |
+| `complete phases/PHASE_6_LIMITATIONS.md` | 6 | Choreography limits (no real-device motion QA). |
+| `complete phases/PHASE_7_LIMITATIONS.md` | 7 | QA limits (no hardware testing, no guaranteed 60fps). |
+| `complete phases/PHASE_8_LIMITATIONS.md` | 8 | Launch limits (no deploy without host/domain/secrets). |
 
 ## Package manifest
 

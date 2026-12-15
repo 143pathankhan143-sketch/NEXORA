@@ -1,6 +1,6 @@
 # PHASE 4 — COMPLETION RECORD
 
-**Status:** ✅ PROTOTYPE COMPLETE — Gate 4 owner review pending
+**Status:** ✅ PROTOTYPE COMPLETE — Gate 4 owner-approved (2026-12-15); Phase 5 approved to start
 **Phase:** 4 — 3D Asset & Technical Prototype
 **Date recorded:** 2026-12-15
 
@@ -41,8 +41,14 @@ The full pipeline works: Vite + React Three Fiber loads the GLB, plays an idle c
 - KTX2 texture + mesh compression; code-splitting.
 - Poster fallback image; attribution placement.
 
-## 6. Gate 4 (owner review)
+## 6. Gate 4 (owner review) — ✅ APPROVED 2026-12-15
 
-- [ ] Owner confirms the dragon asset (stock "European Dragon") is acceptable for the prototype.
-- [ ] Owner confirms the prototype experience (or requests bespoke rework/commission).
-- [ ] Owner approves proceeding to Phase 5 (core build).
+- [x] **Owner confirms the dragon asset** — stock "European Dragon" (Nonexistent 101, CC-BY-4.0) is accepted for the prototype. Attribution (author + license + source link) ships with the build.
+- [x] **Owner confirms the prototype experience** — direction accepted as-is for now; a bespoke rework or commissioned model remains a **deferred, optional** final-art-direction decision (B-09 open for the final look only, not a blocker).
+- [x] **Owner approves Phase 5** — the core build may start.
+
+### B-09 status (recorded 2026-12-15)
+- **Prototype scope:** stock "European Dragon" GLB is ACCEPTED. No premium/bespoke asset needed to proceed.
+- **Final art direction:** a bespoke rework or commissioned model is an OPEN, owner-budgeted option for a final polish pass (Phase 6/7). Nothing fabricated; no paid asset without owner approval.
+
+> Honest limits for this phase are recorded in `docs/complete phases/PHASE_4_LIMITATIONS.md`.
