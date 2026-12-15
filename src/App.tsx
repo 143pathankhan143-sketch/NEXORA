@@ -1,11 +1,13 @@
-import { useEffect, useState, type ReactNode } from 'react'
-import { DragonScene } from './scenes/DragonScene'
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
+import { useSceneState } from './scenes/SceneContext'
 import { Nav } from './components/Nav'
 import { Footer } from './components/Footer'
 import { ContactForm } from './components/ContactForm'
 import { ServiceCard } from './components/ServiceCard'
 import { ProjectCard } from './components/ProjectCard'
 import { NAV_LINKS, SERVICES, PROCESS, PROJECTS } from './content'
+
+const DragonScene = lazy(() => import('./scenes/DragonScene').then((module) => ({ default: module.DragonScene })))
 
 function hasWebGL(): boolean {
   try {
@@ -40,6 +42,7 @@ function Section({
 
 export default function App() {
   const [mode, setMode] = useState<'loading' | '3d' | 'fallback'>('loading')
+  const sceneState = useSceneState()
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -53,7 +56,11 @@ export default function App() {
       </a>
 
       {/* 3D dragon layer (fixed, behind content). Never carries essential text. */}
-      {mode === '3d' && <DragonScene />}
+      {mode === '3d' && (
+        <Suspense fallback={null}>
+          <DragonScene sceneState={sceneState} />
+        </Suspense>
+      )}
 
       {/* Static fallback when WebGL is unavailable or reduced motion is on. */}
       {mode === 'fallback' && (

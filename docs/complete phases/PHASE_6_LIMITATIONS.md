@@ -1,31 +1,29 @@
 # PHASE 6 — WHAT THE AGENT CANNOT DO / DID NOT DO
 
-**Companion to:** (to be created) `docs/complete phases/PHASE_6_COMPLETION.md`
-**Phase status:** ⏳ NOT STARTED (scene choreography / motion)
-**Recorded:** 2026-12-15
+**Companion to:** `docs/complete phases/PHASE_6_COMPLETION.md`
+**Implementation status:** ✅ Complete; Gate 6 owner review pending
+**Recorded:** 2026-12-14
 
-> Phase 6 has not started. The items below are the **hard limits that will apply** to the motion/
-> choreography work, set honestly up front.
+> This record does not imply owner approval, real-device validation, or production performance.
 
-## What will NOT be done by the agent alone (needs owner / hardware)
-- No real-device motion/scroll testing on the Intel laptop or mid-range Android.
-  *Why:* sandbox has no GPU/device; motion feel must be validated by the owner on hardware.
-- No fabricated engagement/retention claims about the motion design.
-  *Why:* C-05 forbids unverified results.
-- No bespoke dragon animation rig unless owner commissions it (B-09 optional).
+## Not done (owner / hardware / later phase)
 
-## What the agent absolutely CANNOT do (hard limits — regardless of effort)
-- Cannot measure real FPS / frame stability during scroll on target hardware (P-06) — owner must test.
-- Cannot guarantee 60fps on integrated graphics — only optimize toward it; final number is hardware-dependent.
-- Cannot invent interaction metrics or "wow factor" claims (B-10, C-04/C-05 LOCKED).
-- Cannot deploy or run real-user testing (no audience, no host).
-- Cannot make the final subjective "does the motion feel premium?" call — owner's (Gate 6 review).
+- No real-device motion/scroll testing on the Intel laptop or mid-range Android; sandbox has no target GPU/device.
+- No final subjective "premium feel" approval; that is the owner's Gate 6 decision.
+- No bespoke dragon animation rig, motion capture, or commissioned model changes (B-09 remains optional and owner-budgeted).
+- No material/emissive re-texture; brand colour shifts use reversible lighting only.
+- No static dragon poster was created; current WebGL/reduced-motion fallback remains a static gradient.
+- No real-user testing, deployment, analytics, or measured performance claims.
 
-## Shared hard limits (master list in PHASE_8_LIMITATIONS)
-No fabricated content, no award guarantee, no real-device testing in sandbox, no deployment,
-no third-party asset purchase, no production 3D art without owner. (See PHASE_1 / PHASE_8.)
+## Hard limits
 
-## Owner actions required
-- Validate scroll/motion feel on the Intel laptop + a mid-range phone.
-- Confirm pointer/parallax behavior is acceptable (reduced-motion path is mandatory).
-- Approve at Gate 6.
+- Cannot measure real FPS or frame stability on target hardware (P-06).
+- Cannot guarantee 60fps on integrated graphics or mid-range Android.
+- Cannot invent interaction metrics, client outcomes, or "wow factor" claims (B-10, C-04/C-05).
+- Cannot claim browser/device visual QA passed; only typecheck/build checks ran here.
+
+## Owner actions required at Gate 6
+
+- Validate scroll/motion feel and readability on Intel laptop + a mid-range phone.
+- Confirm pointer/parallax behaviour is acceptable and reduced motion remains respected.
+- Approve the choreography and lighting, or request changes before Phase 7.

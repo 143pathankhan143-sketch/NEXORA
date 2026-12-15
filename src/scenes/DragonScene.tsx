@@ -3,12 +3,10 @@ import { AdaptiveDpr, Preload } from '@react-three/drei'
 import { Suspense } from 'react'
 import { DragonModel } from './DragonModel'
 import { SceneLighting } from './SceneLighting'
+import type { SceneState } from './choreography'
 
-/**
- * Phase 4 isolated prototype: one canvas, one dragon, basic lighting,
- * scroll-linked rotation + limited pointer parallax, adaptive DPR, FPS stats.
- */
-export function DragonScene() {
+/** One canvas and recurring dragon, choreographed by the active content section. */
+export function DragonScene({ sceneState }: { sceneState: SceneState }) {
   return (
     <Canvas
       dpr={[1, 1.75]}
@@ -18,8 +16,8 @@ export function DragonScene() {
     >
       <color attach="background" args={['#080914']} />
       <Suspense fallback={null}>
-        <SceneLighting />
-        <DragonModel />
+        <SceneLighting sceneState={sceneState} />
+        <DragonModel sceneState={sceneState} />
         <Preload all />
       </Suspense>
       <AdaptiveDpr pixelated={false} />

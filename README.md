@@ -2,12 +2,9 @@
 
 **Beyond Digital. Beyond Ordinary.**
 
-NEXORA is a planned premium digital-agency website built around a single, recurring
-futuristic 3D dragon. The target is Awwwards / FWA-level craft, developed with an
-AI-agent-assisted, human-directed workflow. This repository currently holds the
-**Phase 1 project package** — the brand, creative direction, design system, technical
-architecture, decision register, and the 8-phase plan. No application code has been
-written yet.
+NEXORA is a premium digital-agency website concept built around one recurring futuristic 3D
+dragon. The project combines a responsive React site with an immersive Three.js scene and an
+AI-agent-assisted, human-directed workflow.
 
 ## Status
 
@@ -16,58 +13,46 @@ written yet.
 | Phase 1 — Foundation & creative direction | ✅ Complete (Gate 1) |
 | Phase 2 — Research & experience strategy | ✅ Complete (Gate 2) |
 | Phase 3 — Design system & wireframes | ✅ Complete (Gate 3) |
-| Phase 4–8 | ⏳ Planned |
+| Phase 4 — Dragon prototype | ✅ Complete (Gate 4 owner-approved) |
+| Phase 5 — Core website | ✅ Complete (Gate 5 owner-approved; merged) |
+| Phase 6 — Motion & choreography | ✅ Implementation complete; Gate 6 owner review required |
+| Phase 7 — Device, accessibility & performance QA | ⏳ Next after Gate 6 |
+| Phase 8 — Launch | ⏳ Owner approval required |
 
-## Repository structure
+## Run locally
 
-```
-.
-├── README.md                  # This file
-├── PACKAGE_CONTENTS.txt       # Manifest of the original project package
-├── NEXORA_Complete_Project_All_Phases.zip   # Original packaged bundle (source of docs/)
-└── docs/                      # Extracted project documentation
-    ├── PROJECT_MASTER_PLAN.md          # Start here: objectives, locked decisions, phase map
-    ├── MASTER_DECISION_REGISTER.md     # Source of truth for all decisions (LOCKED/DEFAULT/OPEN)
-    ├── MASTER_PROJECT.md              # Full project brief
-    ├── CREATIVE_DIRECTION.md          # Dragon art direction, palette, motion language
-    ├── DESIGN_SYSTEM.md               # Color tokens, typography, spacing, components
-    ├── TECHNICAL_ARCHITECTURE.md      # Proposed stack, app structure, rendering & perf strategy
-    ├── AI_AGENT_MASTER_INSTRUCTIONS.md
-    ├── AI_AGENT_WORKFLOW.md           # Roles, ownership, task & report templates
-    ├── PHASE_1_DECISIONS.md … PHASE_8_DECISIONS.md
-    └── README.md                      # In-package README
+```sh
+npm install
+npm run dev
 ```
 
-## Where to start
+Verify TypeScript and production build:
 
-Full navigation: see [`docs/INDEX.md`](docs/INDEX.md). Phase 1 sign-off:
-[`docs/complete phases/PHASE_1_COMPLETION.md`](docs/complete%20phases/PHASE_1_COMPLETION.md).
+```sh
+npx tsc --noEmit
+npm run build
+```
 
-1. `docs/PROJECT_MASTER_PLAN.md`
-2. `docs/MASTER_DECISION_REGISTER.md`
-3. `docs/AI_AGENT_MASTER_INSTRUCTIONS.md`
-4. The phase file for the current task (start with `docs/PHASE_2_DECISIONS.md`).
+The 3D scene is lazy-loaded and split into vendor chunks. Real-device FPS / mobile performance
+still require owner testing; Three.js remains a large chunk and should be profiled during Phase 7.
+The site keeps its semantic HTML content available when WebGL is unavailable or reduced motion
+is preferred.
 
-## Planned technology
+## Documentation
 
-React + Vite + TypeScript · Tailwind CSS · Three.js via React Three Fiber · Drei (as needed) ·
-GSAP + ScrollTrigger · GLB/glTF assets · Git + GitHub · Netlify (provisional deployment).
+Full navigation: [`docs/INDEX.md`](docs/INDEX.md). Key records:
 
-Exact package versions and several business facts (contact details, confirmed services,
-dragon asset, performance budgets) are intentionally **OPEN** until validated — see the
-decision register before assuming any default is final.
+- [`docs/MASTER_DECISION_REGISTER.md`](docs/MASTER_DECISION_REGISTER.md) — source of truth for
+  locked, default, and open decisions.
+- [`docs/complete phases/PHASE_5_COMPLETION.md`](docs/complete%20phases/PHASE_5_COMPLETION.md) —
+  completed core build.
+- [`docs/complete phases/PHASE_6_COMPLETION.md`](docs/complete%20phases/PHASE_6_COMPLETION.md) —
+  motion implementation and Gate 6 review checklist.
 
-## Guardrails (always enforced)
+## Guardrails
 
 - Never invent clients, testimonials, awards, metrics, or project outcomes.
 - Label self-initiated work as a concept.
-- Verify commercial licenses for all assets, fonts, and media.
+- Keep required CC-BY-4.0 credit for the "European Dragon" by Nonexistent 101.
 - Keep the site usable without WebGL and under `prefers-reduced-motion`.
 - Do not deploy, publish, purchase, or send anything without owner approval.
-
-## Next step
-
-Phases 1–3 are complete (Gates 1–3). **Phase 4 — 3D Asset & Technical Prototype** is next
-(not started): prove the dragon-led experience on the target hardware, finalize the
-asset/license (CC-BY-4.0 attribution for "European Dragon" by Nonexistent 101), and measure
-a performance baseline before the Phase 5 core build.
