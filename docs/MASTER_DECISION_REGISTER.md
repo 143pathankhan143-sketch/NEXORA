@@ -82,7 +82,7 @@ This file is the central source of truth for decisions across all eight phases.
 | 3 | Design tokens, responsive layouts, content hierarchy, components | COMPLETE — Gate 3 owner-approved |
 | 4 | Dragon asset source, model complexity, rig, rendering strategy | PROTOTYPE BUILT — "European Dragon" (CC-BY-4.0) accepted; Gate 4 owner-approved; Phase 5 approved |
 | 5 | App structure, semantic content, section implementation, forms | COMPLETE — Gate 5 owner-approved (merged); real content C-03/C-06 owner input (open) |
-| 6 | Scene choreography, pointer behavior, scroll motion, fallbacks | DEFAULT; owner review |
+| 6 | Scene choreography, pointer behavior, scroll motion, fallbacks | IMPLEMENTATION COMPLETE — Gate 6 owner review pending; target-device QA open |
 | 7 | Device matrix, accessibility, performance budgets, bug severity | DEFAULT; owner review |
 | 8 | Hosting, domain, analytics, legal pages, award submission | OWNER APPROVAL REQUIRED |
 
