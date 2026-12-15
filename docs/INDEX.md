@@ -52,6 +52,14 @@ OPEN (not yet known — do not invent), OWNER APPROVAL REQUIRED.
 | `research/REFERENCE_BOARD.md` | 12 award-winning references, scorecard, patterns to adopt/avoid (Gate 2 input). |
 | `research/STORYBOARD.md` | Visitor journey, desktop + mobile storyboard, dragon per-section role. |
 | `research/CONTENT_INVENTORY.md` | Content inventory, motion/interaction map, fallback guardrails. |
+| `research/ASSET_EVALUATION.md` | Dragon GLB candidate ("European Dragon", CC-BY-4.0): specs, license/attribution, animation mapping, risks. |
+
+## Phase 3 design (in progress)
+
+| File | Purpose |
+|---|---|
+| `design/WIREFRAMES.md` | Desktop + mobile wireframes per section, dragon placement, a11y notes (Gate 3 draft). |
+| `design/COMPONENTS.md` | Component inventory with interaction states, DragonScene container, a11y checklist. |
 
 ## Package manifest
 
