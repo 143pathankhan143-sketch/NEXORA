@@ -23,8 +23,9 @@
 - Cannot deploy or fix issues that require owner-hosted infrastructure.
 
 ## Shared hard limits (master list in PHASE_8_LIMITATIONS)
-No fabricated metrics, no award guarantee, no real-device testing in sandbox, no deployment,
-no third-party asset purchase, no production 3D art without owner. (See PHASE_1 / PHASE_8.)
+No fabricated metrics, no award guarantee, no real-device testing in sandbox, no unapproved
+deployment or infrastructure changes, no third-party asset purchase, no production 3D art
+without owner approval. (See PHASE_1 / PHASE_8.)
 
 ## Owner actions required
 - Run the build on the Intel laptop + a phone; share FPS / Lighthouse (sets P-06 budgets).
