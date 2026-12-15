@@ -16,7 +16,7 @@ AI-agent-assisted, human-directed workflow.
 | Phase 4 — Dragon prototype | ✅ Complete (Gate 4 owner-approved) |
 | Phase 5 — Core website | ✅ Complete (Gate 5 owner-approved; merged) |
 | Phase 6 — Motion & choreography | ✅ Implementation complete; Gate 6 owner review required |
-| Phase 7 — Device, accessibility & performance QA | ⏳ Next after Gate 6 |
+| Phase 7 — Device, accessibility & performance QA | 🔄 In progress; target-device review pending |
 | Phase 8 — Launch | ⏳ Owner approval required |
 
 ## Run locally

@@ -1,8 +1,21 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { NAV_LINKS } from '../content'
 
 export function Nav() {
   const [open, setOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false)
+        menuButton.current?.focus()
+      }
+    }
+    document.addEventListener('keydown', closeOnEscape)
+    return () => document.removeEventListener('keydown', closeOnEscape)
+  }, [open])
 
   return (
     <header className="fixed top-0 inset-x-0 z-50">
@@ -32,11 +45,12 @@ export function Nav() {
         </a>
 
         <button
+          ref={menuButton}
           type="button"
           className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-ink"
           aria-expanded={open}
           aria-controls="mobile-menu"
-          aria-label="Toggle navigation menu"
+          aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
           onClick={() => setOpen((v) => !v)}
         >
           <span aria-hidden>{open ? '✕' : '☰'}</span>
