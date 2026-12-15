@@ -33,12 +33,12 @@
 
 | Section | Animation clip | Use |
 |---|---|---|
-| Hero | `Idle Stand` (+ gentle reveal) | Full character reveal, strong silhouette |
-| About | `Walk` | Companion/guide, steps to side |
-| Services | `Walk` / `Fly` | Directional anchor between cards |
-| Work | `Fly` | Framing / transition motif |
-| Process | `Walk` | Suggests progression |
-| Contact | `Idle Sit` / return pose | Memorable closing composition |
+| Hero | `Fly` | Strong opening motion; crossfades to the next section clip |
+| About | `Walk` | Companion/guide motion while the copy leads |
+| Services | `Fly` | Energetic directional beat between service content |
+| Work | `Idle Stand` | Calmer frame so concept work remains the focus |
+| Process | `Walk` | Suggests forward progression |
+| Contact | `Idle Sit` | Settles into a quieter closing pose |
 
 This is an unusually good fit: the rigged clips map directly onto the recurring-dragon narrative without building custom animation.
 
